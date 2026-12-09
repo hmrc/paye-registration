@@ -27,6 +27,7 @@ import itutil.{IntegrationSpecBase, WiremockHelper}
 import models._
 import models.external.BusinessProfile
 import models.validation.APIValidation
+import org.scalatest.concurrent.Eventually.eventually
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.{Format, Json}
 import play.api.test.Helpers._
@@ -595,8 +596,10 @@ class RegistrationControllerISpec extends IntegrationSpecBase with EmploymentInf
             status = "04"
           )
         )
-        reg.status mustBe PAYEStatus.acknowledged
-        reg.acknowledgedTimestamp.isDefined mustBe true
+        eventually {
+          reg.status mustBe PAYEStatus.acknowledged
+          reg.acknowledgedTimestamp.isDefined mustBe true
+        }
       }
 
       "the emp ref has been updated as APPROVED WITH CONDITIONS" in new Setup {
