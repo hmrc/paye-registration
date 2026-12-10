@@ -15,6 +15,11 @@ object AppDependencies {
   private val taxYearVersion              = "6.0.0"
   private val pekkoVersion                = "1.7.1"
 
+  val dependencyOverrides: Seq[ModuleID] = Seq(
+    "com.mchange"                % "mchange-commons-java" % "0.6.1",
+    "com.mchange"                % "c3p0"                 % "0.14.2"
+  )
+
   val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"               %%  "tax-year"                        % taxYearVersion,
     "uk.gov.hmrc"               %% s"bootstrap-backend$playVersion"   % bootstrapVersion,
@@ -27,7 +32,7 @@ object AppDependencies {
     "org.apache.pekko"          %% "pekko-actor"                      % pekkoVersion,
     "org.apache.pekko"          %% "pekko-actor-typed"                % pekkoVersion,
     "org.apache.pekko"          %% "pekko-slf4j"                      % pekkoVersion
-  )
+  ) ++ dependencyOverrides
 
   val test: Seq[ModuleID] = Seq(
     "uk.gov.hmrc"               %% s"bootstrap-test$playVersion"      %  bootstrapVersion,
@@ -47,6 +52,7 @@ object AppDependencies {
     "com.github.tomakehurst"  %   "wiremock-jre8-standalone"      % wireMockVersion,
     "uk.gov.hmrc.mongo"       %%  s"hmrc-mongo-test$playVersion"  % hmrcMongoVersion
   ).map( _ % Test)
+
 
   def apply(): Seq[ModuleID] = compile ++ test
 }
